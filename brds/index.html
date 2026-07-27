@@ -1,0 +1,90 @@
+# ඒකක භාරය (Unit Trust) ආයෝජන ක්‍රියාවලිය
+
+## 1. ප්‍රධාන පාර්ශවකරුවන් (Key Parties)
+
+| පාර්ශවය | කාර්යභාරය |
+|---|---|
+| **ගනුදෙනුකරු (Client)** | මුදල් ආයෝජනය කරන පුද්ගලයා/ආයතනය |
+| **වත්කම් කළමනාකරණ සමාගම (AMC/Wealth Manager)** | අරමුදල කළමනාකරණය, ආයෝජන තීරණ ගැනීම |
+| **භාරකරු (Trustee)** | ගනුදෙනුකරුවන්ගේ වත්කම් ආරක්ෂා කිරීම, AMC අධීක්ෂණය |
+| **භාරාගාරය (Custodian)** | සුරැකුම්පත් හා මුදල් තැන්පත් කර තබා ගැනීම |
+| **ලේඛකයා (Registrar)** | ඒකක හිමිකාරිත්ව ලේඛනය පවත්වාගෙන යාම |
+| **නියාමකයා (Regulator - SEC)** | නීතිමය අනුකූලතාව අධීක්ෂණය |
+| **උපදේශක (Adviser/RM)** | ගනුදෙනුකරු සමඟ සෘජු සම්බන්ධතාවය |
+
+---
+
+## 2. මූලික සංකල්පය
+
+වත්කම් කළමනාකරණ සමාගම බොහෝ ගනුදෙනුකරුවන්ගෙන් මුදල් එකතු කර **එක් සාමූහික අරමුදලක්** සාදයි. එම මුදල් කොටස්, බැඳුම්කර, ස්ථාවර තැන්පතු ආදියෙහි ආයෝජනය කරයි.
+
+ගනුදෙනුකරුට හිමි වන්නේ **ඒකක (Units)** ය.
+
+```
+NAV (ශුද්ධ වත්කම් වටිනාකම) = (මුළු වත්කම් − මුළු වගකීම්) ÷ නිකුත් කළ මුළු ඒකක ගණන
+```
+
+**උදාහරණය:**
+- අරමුදලේ මුළු වත්කම් = රු. 500,000,000
+- වගකීම් = රු. 5,000,000
+- නිකුත් කළ ඒකක = 25,000,000
+- **ඒකක මිල = (500M − 5M) ÷ 25M = රු. 19.80**
+
+ගනුදෙනුකරු රු. 100,000 ක් ආයෝජනය කළහොත් (2% ඇතුළත් වීමේ ගාස්තුව සමඟ):
+- ශුද්ධ මුදල = 100,000 − 2,000 = රු. 98,000
+- ලැබෙන ඒකක = 98,000 ÷ 19.80 = **4,949.4949 ඒකක**
+
+---
+
+## 3. සම්පූර්ණ ක්‍රියාවලිය (Activity Diagram)
+
+Now, the activity diagram showing the full end-to-end flow:<invoke name="visualize:show_widget">
+<parameter name="loading_messages">["Laying out the process steps", "Connecting the stages"]</parameter>
+<parameter name="title">unit_trust_investment_activity_flow</parameter>
+<parameter name="widget_code"><svg width="100%" viewBox="0 0 680 1180" role="img" xmlns="http://www.w3.org/2000/svg"><title>Unit trust investment process activity diagram</title><desc>Vertical flow from client onboarding through KYC, order capture, cut-off, NAV calculation, unit allocation and reporting.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<g class="c-gray"><rect x="240" y="30" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="52" text-anchor="middle" dominant-baseline="central">ගනුදෙනුකරු</text></g>
+<line x1="340" y1="74" x2="340" y2="104" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-purple"><rect x="220" y="104" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="122" text-anchor="middle" dominant-baseline="central">උපදේශක හමුව</text><text class="ts" x="340" y="142" text-anchor="middle" dominant-baseline="central">අවශ්‍යතා හඳුනා ගැනීම</text></g>
+<line x1="340" y1="160" x2="340" y2="190" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-purple"><rect x="220" y="190" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="208" text-anchor="middle" dominant-baseline="central">අවදානම් පැතිකඩ</text><text class="ts" x="340" y="228" text-anchor="middle" dominant-baseline="central">සුදුසු අරමුදල තෝරාගැනීම</text></g>
+<line x1="340" y1="246" x2="340" y2="276" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-teal"><rect x="220" y="276" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="294" text-anchor="middle" dominant-baseline="central">KYC සහ AML පරීක්ෂාව</text><text class="ts" x="340" y="314" text-anchor="middle" dominant-baseline="central">ලේඛන සත්‍යාපනය</text></g>
+
+<path d="M460 304 L560 304 L560 250" class="arr" fill="none" marker-end="url(#arrow)"/>
+<g class="c-coral"><rect x="480" y="194" width="160" height="56" rx="8" stroke-width="0.5"/><text class="th" x="560" y="212" text-anchor="middle" dominant-baseline="central">ප්‍රතික්ෂේප</text><text class="ts" x="560" y="232" text-anchor="middle" dominant-baseline="central">නැවත ලේඛන ඉල්ලීම</text></g>
+
+<line x1="340" y1="332" x2="340" y2="362" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal"><rect x="220" y="362" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="380" text-anchor="middle" dominant-baseline="central">ගිණුම විවෘත කිරීම</text><text class="ts" x="340" y="400" text-anchor="middle" dominant-baseline="central">ගනුදෙනුකරු අංකය නිකුත් වේ</text></g>
+<line x1="340" y1="418" x2="340" y2="448" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-blue"><rect x="220" y="448" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="466" text-anchor="middle" dominant-baseline="central">ආයෝජන ඉල්ලුම්පත</text><text class="ts" x="340" y="486" text-anchor="middle" dominant-baseline="central">මුදල් ගෙවීම සිදු කරයි</text></g>
+<line x1="340" y1="504" x2="340" y2="534" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-blue"><rect x="220" y="534" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="552" text-anchor="middle" dominant-baseline="central">මුදල් ලැබීම තහවුරු</text><text class="ts" x="340" y="572" text-anchor="middle" dominant-baseline="central">බැංකු ගිණුම සමතුලනය</text></g>
+<line x1="340" y1="590" x2="340" y2="620" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-amber"><rect x="200" y="620" width="280" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="638" text-anchor="middle" dominant-baseline="central">දෛනික කප්පාදු වේලාව</text><text class="ts" x="340" y="658" text-anchor="middle" dominant-baseline="central">ඇණවුම් ලේඛනය අගුළු දමයි</text></g>
+
+<path d="M200 648 L110 648 L110 720" class="arr" fill="none" marker-end="url(#arrow)"/>
+<g class="c-gray"><rect x="30" y="720" width="160" height="56" rx="8" stroke-width="0.5"/><text class="th" x="110" y="738" text-anchor="middle" dominant-baseline="central">පසුදිනට යයි</text><text class="ts" x="110" y="758" text-anchor="middle" dominant-baseline="central">ඉදිරි මිල ගණන් කිරීම</text></g>
+
+<line x1="340" y1="676" x2="340" y2="706" class="arr" marker-end="url(#arrow)"/>
+<g class="c-amber"><rect x="220" y="706" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="724" text-anchor="middle" dominant-baseline="central">වත්කම් තක්සේරුව</text><text class="ts" x="340" y="744" text-anchor="middle" dominant-baseline="central">ගාස්තු හා ආදායම් එකතුව</text></g>
+<line x1="340" y1="762" x2="340" y2="792" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-amber"><rect x="220" y="792" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="810" text-anchor="middle" dominant-baseline="central">NAV ගණනය කිරීම</text><text class="ts" x="340" y="830" text-anchor="middle" dominant-baseline="central">භාරකරු අනුමත කරයි</text></g>
+<line x1="340" y1="848" x2="340" y2="878" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-teal"><rect x="220" y="878" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="896" text-anchor="middle" dominant-baseline="central">ඒකක වෙන් කිරීම</text><text class="ts" x="340" y="916" text-anchor="middle" dominant-baseline="central">ලේඛනය යාවත්කාලීන වේ</text></g>
+<line x1="340" y1="934" x2="340" y2="964" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-teal"><rect x="220" y="964" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="982" text-anchor="middle" dominant-baseline="central">ගිවිසුම් සටහන</text><text class="ts" x="340" y="1002" text-anchor="middle" dominant-baseline="central">ගනුදෙනුකරුට යවයි</text></g>
+<line x1="340" y1="1020" x2="340" y2="1050" class="arr" marker-end="url(#arrow)"/>
+
+<g class="c-gray"><rect x="220" y="1050" width="240" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="1068" text-anchor="middle" dominant-baseline="central">දිගුකාලීන සේවාව</text><text class="ts" x="340" y="1088" text-anchor="middle" dominant-baseline="central">ප්‍රකාශන, ලාභාංශ, මුදාගැනීම</text></g>
+</svg></parameter>
